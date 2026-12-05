@@ -5,12 +5,13 @@ import { sendSms } from "./sms.js";
 import { handleUserMessage } from "./agent.js";
 import { decide } from "./actions.js";
 import { runTool } from "./tools.js";
-import { SCHEMES, DOCS, PROFILE_FIELDS } from "./schemes.js";
+import { SCHEMES, DOCS, PROFILE_FIELDS, PROVINCE_NAME, LAST_REVIEWED, detectProvince, regionSchemes } from "./schemes.js";
 import { normalizePhone, normalizeCnic, randomId } from "./crypto.js";
 import { config } from "./config.js";
 
 const MENU = `Haq Dost (muft sarkari imdad rehnuma). Jawab mein likhein:
 CHECK = apne ghar ki jaanch
+HAQ <shehar> = apne ilaqe ki schemes
 1 BISP SURVEY
 2 KAFAALAT
 3 TALEEMI WAZAIF
@@ -35,6 +36,36 @@ export function schemeSms(id) {
     `${s.name_ur}\n${s.what_ur}`,
     `Kaghzaat: ${s.documents.map((d) => DOCS[d].ur).join(", ")}\nTareeqa: ${s.how_ur}\nApni jaanch ke liye CHECK likhein. BISP kabhi paise nahi mangta.`,
   ];
+}
+
+// Short one-liners for the region list. Same labels and numbers as MENU. No money amounts.
+const REGION_LINES = {
+  nser: ["BISP SURVEY", "pehla qadam"],
+  kafaalat: ["KAFAALAT", "kam aamdani wali khawateen ko naqad imdad"],
+  taleemi: ["TALEEMI WAZAIF", "school jane wale bachon ka wazifa"],
+  nashonuma: ["NASHONUMA", "hamla aur 2 saal se chhote bachon ki ghiza"],
+  sehat: ["SEHAT CARD", "muft hospital ilaj"],
+  bus: ["SCHOLARSHIP", "sarkari university ke talib-e-ilm"],
+};
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Scheme list for a province, sent after "HAQ <place>". Numbers match MENU so replies like "5" still work. */
+export function regionSms(province, place) {
+  const pname = PROVINCE_NAME[province];
+  const title = place && place.length <= 3 ? place.toUpperCase() : place?.replace(/\b\w/g, (c) => c.toUpperCase());
+  const label = place && place.toLowerCase() !== pname.toLowerCase() ? `${title} (${pname})` : pname;
+  const avail = regionSchemes(province);
+  const lines = TOPICS.filter(([id]) => avail.includes(id)).map(([id, num]) => {
+    const [name, desc] = REGION_LINES[id];
+    const note = id === "sehat" && province === "punjab" ? " (pehle confirm karein)" : "";
+    return `${num} ${name} - ${desc}${note}`;
+  });
+  const [y, m, d] = LAST_REVIEWED.split("-");
+  return [
+    `${label} ke liye sarkari schemes:`,
+    ...lines,
+    `Tafseel ke liye number bhejein. Apni jaanch: CHECK. Fehrist ${Number(d)} ${MONTHS[Number(m) - 1]} ${y} ko check ki gayi.`,
+  ].join("\n");
 }
 
 // ---------- safety rails: this is a real SIM in a real phone ----------
@@ -154,7 +185,8 @@ export async function handleCitizenSms(from, raw) {
   if (!low || /^(salam|assalam.*|hi|hello|menu|help|madad|info|0)$/i.test(low)) { await say(MENU); return { handled: "menu" }; }
 
   if (/^(check|jaanch|start|shuru)$/i.test(low)) {
-    db.saveProfile(u.id, {});            // fresh screening
+    // Fresh screening, but keep the province the user already gave, so it is not asked again.
+    db.saveProfile(u.id, u.profile.province ? { province: u.profile.province } : {});
     return agentTurn(u.id, phone, "shuru");
   }
 
@@ -163,6 +195,12 @@ export async function handleCitizenSms(from, raw) {
   const midFlow = profile._started && stage !== "done";
 
   if (!midFlow) {
+    const region = detectProvince(body);
+    if (region) {
+      db.saveProfile(u.id, { ...profile, province: region.province });
+      await say(regionSms(region.province, region.place));
+      return { handled: "region" };
+    }
     const topic = TOPICS.find(([, num, re]) => low === num || re.test(low));
     if (topic) { await say(schemeSms(topic[0])); return { handled: "details" }; }
     await say(MENU);

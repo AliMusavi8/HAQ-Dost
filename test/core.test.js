@@ -126,3 +126,66 @@ test("SMS chunks never exceed the limit or lose text", () => {
   assert.ok(parts.every((p) => p.length <= 100));
   assert.equal(parts.join(" "), long);
 });
+
+const { detectProvince, regionSchemes, nextQuestions: nextQs } = await import("../src/schemes.js");
+
+test("regions: place words map to provinces, longest match wins", () => {
+  assert.deepEqual(detectProvince("HAQ Lahore"), { province: "punjab", place: "lahore" });
+  assert.equal(detectProvince("karachi").province, "sindh");
+  assert.equal(detectProvince("mirpurkhas").province, "sindh");
+  assert.equal(detectProvince("mirpur khas").province, "sindh");
+  assert.equal(detectProvince("mirpur").province, "ajk");
+  assert.equal(detectProvince("haq peshawar").province, "kp");
+  assert.equal(detectProvince("Quetta").province, "balochistan");
+  assert.equal(detectProvince("Islamabad").province, "islamabad");
+  assert.equal(detectProvince("Muzaffarabad").province, "ajk");
+  assert.equal(detectProvince("Gilgit").province, "gb");
+  assert.equal(detectProvince("لاہور").province, "punjab");
+  assert.equal(detectProvince("hello"), null);
+  assert.equal(detectProvince("2gb ka data"), null);     // digits are not a boundary
+});
+
+test("regions: Sehat Card is not offered in Sindh or Balochistan", () => {
+  assert.ok(!regionSchemes("sindh").includes("sehat"));
+  assert.ok(!regionSchemes("balochistan").includes("sehat"));
+  assert.ok(regionSchemes("punjab").includes("sehat"));
+  assert.deepEqual(regionSchemes("sindh"), ["nser", "kafaalat", "taleemi", "nashonuma", "bus"]);
+});
+
+test("regions: HAQ <place> stores the province and replies with the scheme list", async () => {
+  const n = "03005556667";
+  assert.equal((await bot.handleCitizenSms(n, "HAQ Peshawar")).handled, "region");
+  const u = db.findUserByPhone(n);
+  assert.equal(u.profile.province, "kp");
+  assert.equal(db.getUser(u.id).profile.province, "kp");
+});
+
+test("regions: CHECK after a region keeps the province, so it is not asked again", async () => {
+  const n = "03005556668";
+  await bot.handleCitizenSms(n, "HAQ Lahore");
+  await bot.handleCitizenSms(n, "CHECK");
+  const u = db.findUserByPhone(n);
+  assert.equal(u.profile.province, "punjab");
+  assert.ok(!nextQs(u.profile).includes("province"));
+});
+
+test("regions: regionSms lists this province's schemes, numbered as in MENU, under 450 chars", () => {
+  const lahore = bot.regionSms("punjab", "lahore");
+  const karachi = bot.regionSms("sindh", "karachi");
+  assert.match(lahore, /^Lahore \(Punjab\) ke liye sarkari schemes:/);
+  assert.match(lahore, /^5 SEHAT CARD .*\(pehle confirm karein\)$/m);
+  assert.match(lahore, /^6 SCHOLARSHIP/m);
+  assert.match(karachi, /^Karachi \(Sindh\) ke liye/);
+  assert.match(karachi, /^1 BISP SURVEY/m);
+  assert.match(karachi, /^6 SCHOLARSHIP/m);
+  assert.ok(!/SEHAT/.test(karachi));
+  for (const p of ["punjab", "sindh", "kp", "balochistan", "islamabad", "ajk", "gb"]) {
+    assert.ok(bot.regionSms(p, null).length <= 450, `${p} too long`);
+  }
+  assert.ok(!/Rs\.?\s?\d/.test(lahore + karachi));     // no cash amounts
+});
+
+test("MENU mentions the region feature and stays short", () => {
+  assert.match(bot.SMS_MENU, /HAQ <shehar> = apne ilaqe ki schemes/);
+  assert.ok(bot.SMS_MENU.length <= 420);
+});

@@ -232,3 +232,62 @@ export function buildChecklist(results) {
   const steps = act.map((r) => ({ scheme: r.id, name_ur: r.name_ur, name_en: r.name_en, how_ur: r.how_ur, how_en: r.how_en, official: r.official }));
   return { documents: docs, documents_ur: docs_ur, steps };
 }
+
+// ---------- regions: "HAQ <shehar>" gives the schemes for that province ----------
+export const PROVINCE_NAME = { punjab: "Punjab", sindh: "Sindh", kp: "KP", balochistan: "Balochistan", islamabad: "Islamabad", ajk: "AJK", gb: "GB" };
+
+// Lowercase words that map to a province. Roman Urdu/English plus Urdu script.
+export const PLACES = {
+  punjab: [
+    "punjab", "panjab", "پنجاب", "lahore", "لاہور", "rawalpindi", "pindi", "راولپنڈی", "پنڈی",
+    "faisalabad", "فیصل آباد", "multan", "ملتان", "gujranwala", "گوجرانوالہ", "sialkot", "سیالکوٹ",
+    "bahawalpur", "بہاولپور", "sargodha", "سرگودھا", "sahiwal", "ساہیوال", "dg khan", "d.g. khan",
+    "dera ghazi khan", "ڈیرہ غازی خان", "rahim yar khan", "رحیم یار خان", "sheikhupura", "شیخوپورہ",
+    "jhang", "جھنگ", "okara", "اوکاڑہ", "kasur", "قصور", "gujrat", "گجرات", "mianwali", "attock", "khanewal",
+  ],
+  sindh: [
+    "sindh", "sind", "سندھ", "karachi", "کراچی", "hyderabad", "حیدرآباد", "sukkur", "سکھر",
+    "larkana", "لاڑکانہ", "nawabshah", "nawab shah", "نواب شاہ", "mirpurkhas", "mirpur khas", "میرپور خاص",
+    "thatta", "ٹھٹہ", "badin", "بدین", "thar", "tharparkar", "تھر", "dadu", "jacobabad", "khairpur", "shikarpur",
+  ],
+  kp: [
+    "kp", "kpk", "khyber pakhtunkhwa", "khyber pakhtun khwa", "khyber", "pakhtunkhwa", "خیبر پختونخوا",
+    "peshawar", "پشاور", "mardan", "مردان", "swat", "سوات", "nowshera", "نوشہرہ", "abbottabad", "ایبٹ آباد",
+    "kohat", "کوہاٹ", "bannu", "بنوں", "dera ismail khan", "ڈیرہ اسماعیل خان", "d.i. khan", "di khan",
+    "charsadda", "چارسدہ", "swabi", "صوابی", "mansehra", "منسہرہ",
+  ],
+  balochistan: [
+    "balochistan", "baluchistan", "بلوچستان", "quetta", "کوئٹہ", "gwadar", "گوادر", "turbat", "تربت",
+    "khuzdar", "خضدار", "sibi", "سبی", "zhob", "ژوب", "chaman", "چمن",
+  ],
+  islamabad: ["islamabad", "اسلام آباد", "ict"],
+  ajk: [
+    "ajk", "azad kashmir", "azad jammu kashmir", "آزاد کشمیر", "muzaffarabad", "مظفرآباد",
+    "mirpur", "میرپور", "kotli", "کوٹلی", "rawalakot", "راولاکوٹ",
+  ],
+  gb: ["gb", "gilgit", "گلگت", "gilgit baltistan", "gilgit-baltistan", "گلگت بلتستان", "baltistan", "skardu", "اسکردو", "hunza", "ہنزہ"],
+};
+
+const escapeRx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+");
+// Word boundary that also works for Urdu script (JS \b only knows ASCII letters).
+const EDGE = "[\\p{L}\\p{M}\\p{N}]";
+// Longest words first, so "mirpur khas" (Sindh) wins over "mirpur" (AJK).
+const PLACE_MATCHERS = Object.entries(PLACES)
+  .flatMap(([province, words]) => words.map((word) => ({ province, word, rx: new RegExp(`(?<!${EDGE})${escapeRx(word)}(?!${EDGE})`, "iu") })))
+  .sort((a, b) => b.word.length - a.word.length);
+
+/** Find the province named in a text. Returns {province, place} or null. */
+export function detectProvince(text) {
+  const s = String(text ?? "").replace(/\s+/g, " ");
+  for (const m of PLACE_MATCHERS) if (m.rx.test(s)) return { province: m.province, place: m.word };
+  return null;
+}
+
+// nser, kafaalat, taleemi, nashonuma and bus are national. Sehat Card applies only to these five (not Sindh or Balochistan).
+const SEHAT_PROVINCES = ["islamabad", "ajk", "gb", "kp", "punjab"];
+
+/** Scheme ids available in a province, in MENU order (1=nser ... 6=bus). */
+export function regionSchemes(province) {
+  return ["nser", "kafaalat", "taleemi", "nashonuma", "sehat", "bus"]
+    .filter((id) => id !== "sehat" || SEHAT_PROVINCES.includes(province));
+}
