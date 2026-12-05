@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: haq-dost
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: HAQ_SECRET
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: SMS_MODE
+        value: android
+      - key: SMS_GATEWAY_URL
+        value: https://api.sms-gate.app/3rdparty/v1
+      - key: SMS_GATEWAY_USER
+        sync: false
+      - key: SMS_GATEWAY_PASS
+        sync: false
+      - key: SMS_WEBHOOK_SECRET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SMS_HOURLY_LIMIT
+        value: "40"
