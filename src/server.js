@@ -4,8 +4,9 @@ import { config, ROOT } from "./config.js";
 import * as db from "./db.js";
 import { handleUserMessage, handleEvent } from "./agent.js";
 import { decide, handleIncomingSms, startReminderLoop } from "./actions.js";
-import { sendSms, smsStatus, verifyWebhook, parseIncoming, registerWebhook } from "./sms.js";
+import { smsStatus, verifyWebhook, parseIncoming, registerWebhook } from "./sms.js";
 import { bus } from "./bus.js";
+import { handleCitizenSms, isDuplicate, renderForSms, reply } from "./smsbot.js";
 import { safeEqual, maskCnic, maskPhone } from "./crypto.js";
 import { SCHEMES, LAST_REVIEWED } from "./schemes.js";
 
@@ -115,55 +116,27 @@ app.post("/api/me/delete", (req, res) => {
 });
 
 // ---------- SMS webhook (from the Android gateway phone) ----------
-app.post("/api/sms/incoming", async (req, res) => {
+app.post("/api/sms/incoming", (req, res) => {
   if (!verifyWebhook(req.rawBody || "", req.headers)) return res.status(401).json({ error: "bad signature" });
   const msg = parseIncoming(req.body);
   if (!msg) return res.json({ ignored: true });
   res.json({ ok: true }); // ack fast; the gateway retries on slow responses
+  if (msg.id && isDuplicate(msg.id)) return;
   processIncomingSms(msg.from, msg.text).catch((e) => console.error("[sms] incoming failed", e));
 });
 
-async function processIncomingSms(from, rawText) {
-  const r = handleIncomingSms(from, rawText);
-  if (r.kind !== "user") return;
-  let u = db.findUserByPhone(from);
-  if (!u) u = db.createUser("sms", from);
-  let text = rawText.trim();
-
-  // Approval by SMS: "HAAN" / "NAHI" answers the newest pending request.
-  const pending = db.listActions({ userId: u.id, status: "pending" }).find((a) => a.type !== "volunteer_help");
-  if (pending && /^(haan|han|ha|ji|yes|y|ہاں)$/i.test(text)) { await decide(pending.id, true, "user"); return; }
-  if (pending && /^(nahi|nahin|no|n|نہیں)$/i.test(text)) { await decide(pending.id, false, "user"); return; }
-
-  // Numbered option replies ("2") map to the last question's options.
-  const last = db.getChat(u.id, 0).reverse().find((c) => c.sender === "agent" && c.meta?.kind === "question");
-  if (/^\d$/.test(text) && last?.meta?.options?.[Number(text) - 1]) text = last.meta.options[Number(text) - 1].value;
-
-  const entries = await handleUserMessage(u.id, text, "sms");
-  await replyBySms(u, entries);
-}
-
-async function replyBySms(u, entries) {
-  const out = renderForSms(entries.filter((e) => e.sender !== "user"));
-  if (!out) return;
-  const fresh = db.getUser(u.id);
-  if (fresh.phone) await sendSms(u.id, fresh.phone, out, "reply");
-}
-
-export function renderForSms(entries) {
-  const parts = [];
-  for (const e of entries) {
-    const m = e.meta || {};
-    if (m.kind === "question") parts.push(e.text + (m.options?.length ? "\n" + m.options.map((o, i) => `${i + 1}) ${o.label}`).join("  ") : ""));
-    else if (m.kind === "screening") parts.push("Jaanch: " + m.results.filter((r) => ["worth_checking", "first_step", "enrolled"].includes(r.status)).map((r) => `${r.name_en.split(" (")[0]}: ${r.status === "enrolled" ? "shamil" : "check karein"}`).join("; "));
-    else if (m.kind === "checklist") parts.push("Kaghzaat: " + (m.documents_ur || m.documents).join(", "));
-    else if (m.kind === "approval") parts.push(`Ijazat chahiye: ${m.summary}. Jawab HAAN ya NAHI.`);
-    else if (m.kind === "reminder") parts.push(`Yaad-dihani set: ${m.text}`);
-    else if (m.kind === "bisp_reply") parts.push(`8171 ka jawab: ${m.reply}`);
-    else if (m.kind === "handoff") parts.push("Ek volunteer jald rabta karega.");
-    else if (e.text) parts.push(e.text);
-  }
-  return parts.join("\n");
+// One inbound SMS at a time per sender, so quick double texts can't race.
+const queues = new Map();
+function processIncomingSms(from, text) {
+  const next = (queues.get(from) || Promise.resolve()).catch(() => {}).then(async () => {
+    const r = handleIncomingSms(from, text);
+    if (r.kind !== "user") return r;
+    const out = await handleCitizenSms(from, text);
+    console.log(`[sms] in -> ${out.handled || "ignored: " + out.ignored}`);
+    return out;
+  });
+  queues.set(from, next);
+  return next;
 }
 
 // ---------- wake the agent when an action changes ----------
@@ -180,7 +153,11 @@ bus.on("action", async (a, kind) => {
   else return;
   try {
     const entries = await handleEvent(u.id, ev, u.channel);
-    if (u.channel === "sms") await replyBySms(u, entries);
+    if (u.channel === "sms" && u.phone) {
+      const out = renderForSms(entries);
+      if (kind === "bisp_reply") out.unshift(`8171 (BISP) ka jawab:\n${a.result?.reply}`);
+      await reply(u.id, u.phone, out);
+    }
   } catch (e) { console.error("[bus] event handling failed", e); }
 });
 

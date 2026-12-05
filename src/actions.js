@@ -70,7 +70,6 @@ export function handleIncomingSms(from, text) {
     bus.emit("action", updated, "bisp_reply");
     return { handled: true, kind: "bisp_reply", actionId: a.id };
   }
-  db.addInbox(from, text);
   return { handled: false, kind: "user" };
 }
 

@@ -88,7 +88,41 @@ test("encryption round-trip and masking", () => {
 
 test("SMS webhook parsing (sms:received envelope)", () => {
   const p = parseIncoming({ event: "sms:received", payload: { message: "HAAN", sender: "+923001234567" } });
-  assert.deepEqual(p, { from: "+923001234567", text: "HAAN" });
+  assert.deepEqual(p, { from: "+923001234567", text: "HAAN", id: null });
   assert.equal(parseIncoming({ event: "sms:sent", payload: {} }), null);
-  assert.ok(toSmsText("x".repeat(1000)).length <= 459);
+  assert.ok(toSmsText("x".repeat(1000)).length <= 480);
+});
+
+const bot = await import("../src/smsbot.js");
+const db = await import("../src/db.js");
+
+test("SMS: strangers and short codes are ignored until they opt in with HAQ", async () => {
+  assert.ok((await bot.handleCitizenSms("HBL", "Your OTP is 1234")).ignored);
+  assert.ok((await bot.handleCitizenSms("03001112223", "salam bhai kahan ho")).ignored);
+  assert.equal((await bot.handleCitizenSms("03001112223", "HAQ")).handled, "menu");
+  assert.equal((await bot.handleCitizenSms("03001112223", "2")).handled, "details");
+});
+
+test("SMS: full screening, numbers stay numbers, CNIC never stored in clear", async () => {
+  const n = "03007776665";
+  await bot.handleCitizenSms(n, "HAQ CHECK");
+  // province=1, gender=1, household=3 (a number, not option 3), income, cnic yes, nser no, kafaalat no, govt no, car no, kids 2, preg no, disability no, uni no
+  for (const m of ["1", "1", "3", "12000", "1", "2", "2", "2", "2", "2", "2", "2", "2"]) await bot.handleCitizenSms(n, m);
+  let u = db.findUserByPhone(n);
+  assert.equal(u.profile.household_size, 3);
+  assert.equal(u.profile.province, "punjab");
+  assert.equal(u.profile._stage, "awaiting_cnic");
+  await bot.handleCitizenSms(n, "35202-1234567-8");
+  assert.equal(db.listActions({ userId: u.id, status: "pending" }).length, 1);
+  await bot.handleCitizenSms(n, "HAAN");
+  assert.equal(db.listActions({ userId: u.id })[0].status, "waiting_reply");
+  assert.ok(!JSON.stringify([db.getChat(u.id), db.listOutbox(500)]).includes("3520212345678"));
+  assert.ok(!JSON.stringify(db.getChat(u.id)).includes("35202-1234567-8"));
+});
+
+test("SMS chunks never exceed the limit or lose text", () => {
+  const long = Array.from({ length: 80 }, (_, i) => "word" + i).join(" ");
+  const parts = bot.chunk(long, 100);
+  assert.ok(parts.every((p) => p.length <= 100));
+  assert.equal(parts.join(" "), long);
 });

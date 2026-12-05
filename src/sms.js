@@ -13,7 +13,7 @@ export function smsStatus() {
 }
 
 /** GSM-7 keeps 160 chars/segment; Urdu script forces UCS-2 (70/segment). SMS replies use Roman Urdu. */
-export function toSmsText(text, max = 459) {
+export function toSmsText(text, max = 480) {
   const flat = String(text).replace(/\*\*|__|`/g, "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
   return flat.length > max ? flat.slice(0, max - 3) + "..." : flat;
 }
@@ -67,7 +67,7 @@ export function parseIncoming(body) {
   const from = p.sender || p.phoneNumber || p.from;
   const text = p.message ?? p.text;
   if (!from || typeof text !== "string") return null;
-  return { from: String(from), text };
+  return { from: String(from), text, id: p.messageId ? `${p.messageId}:${p.receivedAt || ""}` : body.id || null };
 }
 
 /** Register our webhook on the phone (local mode). */

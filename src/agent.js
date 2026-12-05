@@ -72,7 +72,8 @@ function lastChatId(userId) {
 async function runTurn(userId, text, channel, isEvent) {
   const runId = randomId(6);
   db.logEvent(userId, runId, isEvent ? "event_in" : "user_message", { channel, chars: text.length, mode: client ? "claude" : "guided" });
-  if (client) {
+  // SMS stays deterministic: numbered replies, predictable cost, works without an LLM.
+  if (client && channel !== "sms") {
     try {
       await claudeTurn(userId, text, channel, runId);
       return;
@@ -256,8 +257,9 @@ async function guidedTurn(userId, text, channel, runId, isEvent) {
     if (/BISP replied/i.test(e)) {
       say("8171 (BISP) ka jawab aa gaya hai — upar dekhein. Yeh sarkari jawab hai. Agar jawab samajh na aaye ya ghalat lage, apne CNIC aur B-forms ke sath BISP Tehsil daftar jayein.");
       await plan(4);
-      if (!user.phone) { setStage("awaiting_phone"); say("Kya main aap ko daftar jane ki yaad-dihani SMS kar doon? Apna mobile number likhein (03XXXXXXXXX), ya 'nahi' likhein.", { kind: "question", field: "other", options: [{ label: "Nahi, shukriya", value: "nahi" }] }); }
-    } else if (/rejected/i.test(e)) say("Theek hai, kuch nahi bheja gaya. Aap khud bhi apna CNIC 8171 par SMS kar sakti hain.");
+      if (user.channel === "sms") askReminder();
+      else if (!user.phone) { setStage("awaiting_phone"); say("Kya main aap ko daftar jane ki yaad-dihani SMS kar doon? Apna mobile number likhein (03XXXXXXXXX), ya 'nahi' likhein.", { kind: "question", field: "other", options: [{ label: "Nahi, shukriya", value: "nahi" }] }); }
+    } else if (/rejected/i.test(e)) { say("Theek hai, kuch nahi bheja gaya. Aap khud bhi apna CNIC 8171 par SMS kar sakti hain."); if (user.channel === "sms") askReminder(); }
     else if (/failed/i.test(e)) { say("SMS nahi ja saka. Main aap ka case volunteer ko de raha hoon."); await runTool("escalate_to_volunteer", { reason: "SMS action failed", urgency: "normal" }, ctx); }
     else if (/approved/i.test(e)) say("Shukriya. SMS bhej diya gaya hai. 8171 ka jawab aate hi main aap ko bataunga.");
     else if (/volunteer/i.test(e)) say("Volunteer ka jawab upar hai.");
@@ -276,14 +278,26 @@ async function guidedTurn(userId, text, channel, runId, isEvent) {
     return;
   }
 
+  // Over SMS we already have the number, so the reminder is a simple HAAN / NAHI.
+  const askReminder = () => { setStage("awaiting_reminder"); say("Kya kal subah daftar jane ki yaad-dihani SMS bhejoon? HAAN ya NAHI likhein."); };
+  if (stage === "awaiting_reminder") {
+    if (/^(haan?|han|ha|ji|jee|yes|y)\b/i.test(t.trim())) {
+      await runTool("schedule_reminder", { text: "BISP Tehsil daftar jana hai. CNIC aur bachon ke B-form sath le jayein. Registration muft hai.", days_from_now: 1, hour_24: 9 }, ctx);
+      say("Theek hai. MENU likh kar kisi bhi scheme ki tafseel le sakte hain.");
+    } else say("Theek hai. MENU likh kar kisi bhi scheme ki tafseel le sakte hain. Allah aap ki madad kare.");
+    setStage("done");
+    return;
+  }
+
   if (stage === "awaiting_cnic") {
     const cnic = normalizeCnic(text);
     if (cnic) {
       await runTool("request_bisp_status_check", { cnic, why: "8171 hi asal faisla batata hai ke aap ka naam programme mein hai ya nahi." }, ctx);
-      say("Main sirf tab bhejunga jab aap 'Haan, bhej dein' dabayengi.");
+      if (channel !== "sms") say("Main sirf tab bhejunga jab aap 'Haan, bhej dein' dabayengi.");
       setStage("awaiting_approval");
       return;
     }
+    if (/(nahi|no|abhi nahi|baad)/.test(t) && channel === "sms") { askReminder(); return; }
     if (/(nahi|no|abhi nahi|baad)/.test(t)) { setStage("awaiting_phone"); say("Koi baat nahi. Aap kabhi bhi khud CNIC 8171 par SMS kar sakti hain. Kya main daftar jane ki yaad-dihani SMS kar doon? Mobile number likhein ya 'nahi'."); return; }
     say("CNIC ke 13 hindsay likhein (jaise 35202-1234567-8), ya 'abhi nahi' likhein.");
     return;
@@ -336,8 +350,9 @@ async function guidedTurn(userId, text, channel, runId, isEvent) {
   const kaf = res.find((r) => r.id === "kafaalat");
   if (["worth_checking"].includes(kaf.status) || profile.in_nser_survey !== "yes") {
     setStage("awaiting_cnic");
-    say("Sab se pakka jawab BISP ki 8171 service deti hai. Agar aap chahein to main ghar ki khatoon ka CNIC 8171 par SMS kar ke asal status mangwa sakta hoon. CNIC ke 13 hindsay likhein, ya 'abhi nahi'.", { kind: "question", field: "other", options: [{ label: "Abhi nahi", value: "abhi nahi" }] });
-  } else {
+    say("Sab se pakka jawab BISP ki 8171 service deti hai. Agar aap chahein to main ghar ki khatoon ka CNIC 8171 par SMS kar ke asal status mangwa sakta hoon. CNIC ke 13 hindsay likhein, ya ABHI NAHI.", { kind: "question", field: "other", options: [{ label: "Abhi nahi", value: "abhi nahi" }] });
+  } else if (channel === "sms") askReminder();
+  else {
     setStage("awaiting_phone");
     say("Kya main daftar jane ki yaad-dihani SMS kar doon? Apna mobile number likhein (03XXXXXXXXX), ya 'nahi'.", { kind: "question", field: "other", options: [{ label: "Nahi, shukriya", value: "nahi" }] });
   }

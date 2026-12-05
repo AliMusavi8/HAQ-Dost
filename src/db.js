@@ -93,6 +93,7 @@ CREATE INDEX IF NOT EXISTS idx_events_user ON events(user_id, id);
 `);
 
 const now = () => Date.now();
+const maskCnicIn = (s) => String(s ?? "").replace(/\b(\d{5})-?\d{7}-?(\d)\b/g, "$1-*******-$2");
 const j = (v) => JSON.stringify(v ?? null);
 const pj = (s, d = null) => { try { return s == null ? d : JSON.parse(s); } catch { return d; } };
 
@@ -155,17 +156,17 @@ export function listUsers() {
 
 // ---------- LLM conversation (append-only, raw content blocks) ----------
 export function appendLlm(userId, role, content) {
-  db.prepare("INSERT INTO llm_messages (user_id, role, content_json) VALUES (?, ?, ?)").run(userId, role, j(content));
+  db.prepare("INSERT INTO llm_messages (user_id, role, content_json) VALUES (?, ?, ?)").run(userId, role, encrypt(j(content)));
 }
 export function getLlm(userId) {
   return db.prepare("SELECT role, content_json FROM llm_messages WHERE user_id = ? ORDER BY id").all(userId)
-    .map((r) => ({ role: r.role, content: pj(r.content_json) }));
+    .map((r) => ({ role: r.role, content: pj(decrypt(r.content_json)) }));
 }
 
 // ---------- chat transcript (what the user sees) ----------
 export function addChat(userId, sender, text, meta = null) {
   const r = db.prepare("INSERT INTO chat (user_id, sender, text, meta_json, created_at) VALUES (?, ?, ?, ?, ?)")
-    .run(userId, sender, text, meta ? j(meta) : null, now());
+    .run(userId, sender, maskCnicIn(text), meta ? j(meta) : null, now());
   return Number(r.lastInsertRowid);
 }
 export function getChat(userId, afterId = 0) {
@@ -248,7 +249,7 @@ export function getEvents(userId, limit = 500) {
 // ---------- SMS ----------
 export function addOutbox(userId, to, text, purpose, status) {
   const r = db.prepare("INSERT INTO outbox (user_id, to_enc, to_mask, text, purpose, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
-    .run(userId, encrypt(to), /^\d{3,6}$/.test(to) ? to : maskPhone(to), text, purpose, status, now());
+    .run(userId, encrypt(to), /^\d{3,6}$/.test(to) ? to : maskPhone(to), maskCnicIn(text), purpose, status, now());
   return Number(r.lastInsertRowid);
 }
 export function updateOutbox(id, status, gatewayRef = null, error = null) {
@@ -260,7 +261,7 @@ export function listOutbox(limit = 100) {
 export function addInbox(from, text, matchedAction = null) {
   const p = normalizePhone(from);
   db.prepare("INSERT INTO inbox (from_mask, from_hash, text, matched_action, created_at) VALUES (?, ?, ?, ?, ?)")
-    .run(p ? maskPhone(p) : String(from).slice(0, 8), p ? lookupHash(p) : null, text, matchedAction, now());
+    .run(p ? maskPhone(p) : String(from).slice(0, 8), p ? lookupHash(p) : null, maskCnicIn(text), matchedAction, now());
 }
 export function listInbox(limit = 100) {
   return db.prepare("SELECT id, from_mask, text, matched_action, created_at FROM inbox ORDER BY id DESC LIMIT ?").all(limit);
