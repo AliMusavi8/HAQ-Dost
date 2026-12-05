@@ -1,0 +1,94 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import os from "node:os";
+import path from "node:path";
+import fs from "node:fs";
+
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "hd-test-"));
+process.env.HAQ_SECRET = "test-secret";
+process.env.HAQ_LLM = "off";
+
+const { screen, nextQuestions, coerceField, buildChecklist } = await import("../src/schemes.js");
+const { encrypt, decrypt, normalizeCnic, maskCnic, normalizePhone } = await import("../src/crypto.js");
+const { parseIncoming, toSmsText } = await import("../src/sms.js");
+
+const poorFamily = {
+  province: "punjab", applicant_gender: "female", household_size: 6, monthly_income: 15000, has_cnic: true,
+  in_nser_survey: "unknown", receives_kafaalat: "no", govt_employee_in_house: false, owns_car: false,
+  children_school_age: 3, pregnant_or_child_under2: true, disability_in_house: false, undergrad_public_university: false,
+};
+const by = (rs, id) => rs.find((r) => r.id === id);
+
+test("low-income family: Kafaalat, Taleemi, Nashonuma worth checking; survey is first step", () => {
+  const rs = screen(poorFamily);
+  assert.equal(by(rs, "kafaalat").status, "worth_checking");
+  assert.equal(by(rs, "taleemi").status, "worth_checking");
+  assert.equal(by(rs, "nashonuma").status, "worth_checking");
+  assert.equal(by(rs, "nser").status, "first_step");
+  assert.equal(by(rs, "bus").status, "unlikely");
+});
+
+test("government employee or car owner: Kafaalat unlikely, and dependants follow", () => {
+  const rs = screen({ ...poorFamily, govt_employee_in_house: true });
+  assert.equal(by(rs, "kafaalat").status, "unlikely");
+  assert.equal(by(rs, "taleemi").status, "unlikely");
+  assert.equal(by(rs, "nashonuma").status, "unlikely");
+});
+
+test("already enrolled is reported as enrolled", () => {
+  const rs = screen({ ...poorFamily, receives_kafaalat: "yes", in_nser_survey: "yes" });
+  assert.equal(by(rs, "kafaalat").status, "enrolled");
+  assert.equal(by(rs, "nser").status, "enrolled");
+});
+
+test("missing answers produce need_info, never a guess", () => {
+  const rs = screen({});
+  assert.equal(by(rs, "kafaalat").status, "need_info");
+  assert.deepEqual(by(rs, "kafaalat").missing.sort(), ["has_cnic", "household_size", "monthly_income"]);
+  assert.equal(by(rs, "sehat").status, "need_info");
+});
+
+test("scholarship uses the Rs 45,000 official limit", () => {
+  assert.equal(by(screen({ ...poorFamily, undergrad_public_university: true, monthly_income: 45000 }), "bus").status, "worth_checking");
+  assert.equal(by(screen({ ...poorFamily, undergrad_public_university: true, monthly_income: 45001 }), "bus").status, "unlikely");
+});
+
+test("'pata nahi' counts as answered, so the question is not repeated", () => {
+  assert.ok(!nextQuestions({ in_nser_survey: "unknown" }).includes("in_nser_survey"));
+  assert.ok(nextQuestions({}).includes("in_nser_survey"));
+});
+
+test("field coercion", () => {
+  assert.deepEqual(coerceField("has_cnic", "haan"), { ok: true, value: true });
+  assert.deepEqual(coerceField("monthly_income", "15,000"), { ok: true, value: 15000 });
+  assert.equal(coerceField("province", "mars").ok, false);
+  assert.equal(coerceField("household_size", "0").ok, false);
+});
+
+test("checklist de-duplicates documents and never states cash amounts", () => {
+  const cl = buildChecklist(screen(poorFamily));
+  assert.equal(new Set(cl.documents).size, cl.documents.length);
+  assert.ok(cl.steps.length >= 3);
+  // Cash amounts change and sources disagree, so documents and steps must not quote any.
+  assert.ok(!/Rs\.?\s?\d/.test(JSON.stringify(cl.documents)));
+  assert.ok(!cl.steps.some((s) => /Rs\.?\s?\d/.test(s.how_en + s.how_ur)));
+});
+
+test("encryption round-trip and masking", () => {
+  const c = encrypt("3520212345678");
+  assert.notEqual(c, "3520212345678");
+  assert.equal(decrypt(c), "3520212345678");
+  assert.equal(normalizeCnic("35202-1234567-8"), "3520212345678");
+  assert.equal(normalizeCnic("123"), null);
+  assert.equal(maskCnic("3520212345678"), "35202-*******-8");
+  assert.equal(normalizePhone("0300 1234567"), "+923001234567");
+  assert.equal(normalizePhone("+92 300 1234567"), "+923001234567");
+  assert.equal(normalizePhone("12345"), null);
+});
+
+test("SMS webhook parsing (sms:received envelope)", () => {
+  const p = parseIncoming({ event: "sms:received", payload: { message: "HAAN", sender: "+923001234567" } });
+  assert.deepEqual(p, { from: "+923001234567", text: "HAAN" });
+  assert.equal(parseIncoming({ event: "sms:sent", payload: {} }), null);
+  assert.ok(toSmsText("x".repeat(1000)).length <= 459);
+});

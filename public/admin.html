@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Haq Dost — Coordinator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">🤝</div><div>Haq Dost <small>Coordinator dashboard: approvals, hand-offs, run logs</small></div></div>
+  <div class="spacer"></div>
+  <span class="pill" id="modeBadge">…</span>
+  <button class="pill" id="logout">Lock</button>
+</header>
+<main class="admin-main">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="queue">Approval queue <span id="qCount"></span></button>
+    <button role="tab" aria-selected="false" data-tab="cases">Cases</button>
+    <button role="tab" aria-selected="false" data-tab="sms">SMS gateway</button>
+  </div>
+
+  <section class="panel" id="tab-queue">
+    <h2>Waiting for a human</h2>
+    <p class="small">The agent can't approve its own high-risk actions. Users approve in their chat (or by SMS “HAAN”); coordinators can approve for SMS users and must close hand-offs.</p>
+    <div id="queue"></div>
+    <h2 style="margin-top:24px">Recent actions</h2>
+    <div id="recent"></div>
+  </section>
+
+  <section class="panel" id="tab-cases" hidden>
+    <div class="grid2">
+      <div><h2>Cases</h2><div id="cases"></div></div>
+      <div id="caseDetail"><p class="small">Select a case to see the plan, profile and the full run log.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-sms" hidden>
+    <div class="grid2">
+      <div>
+        <h2>Gateway</h2>
+        <p id="gw" class="small"></p>
+        <h3>Register webhook on the phone</h3>
+        <p class="small">Public URL of this server (e.g. https://haq-dost.onrender.com). The phone will POST incoming SMS to <code>/api/sms/incoming</code>.</p>
+        <input class="tx" id="pubUrl" placeholder="https://…"><p><button class="btn" id="regHook">Register</button></p><pre class="json" id="regOut" hidden></pre>
+        <h3>Test harness <span class="badge">SIMULATED</span></h3>
+        <p class="small">For testing without a phone only. Messages injected here are marked simulated in the logs; don't use this in the demo.</p>
+        <input class="tx" id="simFrom" placeholder="From (03XXXXXXXXX or 8171)"><p></p>
+        <textarea class="tx" id="simText" rows="3" placeholder="SMS text"></textarea>
+        <p><button class="btn ghost" id="simSend">Inject inbound SMS</button></p>
+      </div>
+      <div>
+        <h2>Outbox</h2><div id="outbox"></div>
+        <h2>Inbox</h2><div id="inbox"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/admin.js" type="module"></script>
+</body>
+</html>

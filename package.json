@@ -1,0 +1,20 @@
+{
+  "name": "haq-dost",
+  "version": "1.0.0",
+  "description": "Haq Dost - welfare scheme agent for Pakistan",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "express": "^5.3.0"
+  }
+}

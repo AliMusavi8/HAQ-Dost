@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6e4f">
+  <meta name="description" content="Haq Dost: find which government support schemes your family should check, and what documents to carry. Free.">
+  <title>Haq Dost — حق دوست</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo" aria-hidden="true">🤝</div><div>Haq Dost <span dir="rtl" lang="ur" style="font-size:16px">حق دوست</span><small data-t="tagline">Sarkari imdad ka aasaan raasta</small></div></div>
+    <div class="spacer"></div>
+    <button class="pill plan-toggle" id="planToggle" aria-expanded="false" aria-controls="side" data-t="plan">Mansooba</button>
+    <div role="group" aria-label="Language / زبان">
+      <button class="pill" data-lang="roman" aria-pressed="true">Roman</button>
+      <button class="pill" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+      <button class="pill" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="side" id="side" aria-label="Plan">
+      <h2 data-t="planTitle">Agent ka mansooba</h2>
+      <div class="goal" id="goal" data-t="noPlan">Shuru karne ke liye "Salam" likhein</div>
+      <ol class="steps" id="steps" aria-live="polite"></ol>
+
+      <h2 data-t="remindersTitle">Yaad-dihani</h2>
+      <ul class="mini-list" id="reminders"><li class="small" data-t="none">Abhi koi nahi</li></ul>
+
+      <div class="trust">
+        <b data-t="free">Bilkul muft.</b> <span data-t="trust1">Haq Dost kabhi paise ya PIN nahi mangta. CNIC encrypted rakha jata hai aur sirf aap ki ijazat se 8171 par bheja jata hai.</span>
+      </div>
+      <p class="small"><span data-t="mode">Agent mode</span>: <b id="mode">…</b> · SMS: <b id="smsMode">…</b></p>
+      <button class="linkbtn" id="deleteMe" data-t="delete">Mera sara data mita dein</button>
+    </aside>
+
+    <section class="chat-wrap" aria-label="Chat">
+      <div class="chat" id="chat" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="quick" id="quick" aria-label="Quick answers"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <button type="button" class="iconbtn mic" id="mic" aria-label="Bol kar likhein (microphone)" title="Bol kar jawab dein">🎤</button>
+        <label for="input" class="sr-only">Message</label>
+        <textarea id="input" rows="1" placeholder="Yahan likhein… ya 🎤 dabayein" data-tp="placeholder"></textarea>
+        <button class="iconbtn" id="send" aria-label="Bhejein (send)">➤</button>
+      </form>
+    </section>
+  </div>
+</div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
