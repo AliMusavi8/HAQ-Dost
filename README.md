@@ -4,6 +4,8 @@
 
 Softcom '27 Hackathon · Theme: *Agentic AI for Humanity* · Inspired by [mRelief](https://www.ycombinator.com/companies/mrelief) (YC W16), which does this for US food benefits by SMS.
 
+**Website:** https://alimusavi8.github.io/HAQ-Dost/ · **Live service:** https://haq-dost.onrender.com · **SMS:** text `HAQ <your city>` to 0343-5486095
+
 ## The user
 
 A woman like *Shazia*, near Multan: six people at home, about Rs 15,000 a month, one basic Android phone. She has heard of "BISP" but doesn't know if her household is in the survey, which schemes exist, what papers to carry, or whether the man asking for Rs 2,000 to "register" her is real. Each scheme has its own office, code and rules; nothing ties them together.
