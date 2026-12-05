@@ -250,6 +250,7 @@ async function guidedTurn(userId, text, channel, runId, isEvent) {
   const profile = { ...user.profile };
   const stage = profile._stage || "questions";
   const setStage = (s, extra = {}) => { Object.assign(profile, { _stage: s }, extra); db.saveProfile(userId, profile); user.profile = profile; };
+  const askReminder = () => { setStage("awaiting_reminder"); say("Kya kal subah daftar jane ki yaad-dihani SMS bhejoon? HAAN ya NAHI likhein."); };
   const plan = (doneUpTo) => runTool("update_plan", { goal: "Aap ke liye sarkari imdad ka raasta", steps: GUIDED_STEPS.map((s, i) => ({ text: s, status: i < doneUpTo ? "done" : i === doneUpTo ? "doing" : "todo" })) }, ctx);
 
   if (isEvent) {
@@ -279,7 +280,6 @@ async function guidedTurn(userId, text, channel, runId, isEvent) {
   }
 
   // Over SMS we already have the number, so the reminder is a simple HAAN / NAHI.
-  const askReminder = () => { setStage("awaiting_reminder"); say("Kya kal subah daftar jane ki yaad-dihani SMS bhejoon? HAAN ya NAHI likhein."); };
   if (stage === "awaiting_reminder") {
     if (/^(haan?|han|ha|ji|jee|yes|y)\b/i.test(t.trim())) {
       await runTool("schedule_reminder", { text: "BISP Tehsil daftar jana hai. CNIC aur bachon ke B-form sath le jayein. Registration muft hai.", days_from_now: 1, hour_24: 9 }, ctx);

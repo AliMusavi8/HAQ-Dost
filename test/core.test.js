@@ -190,3 +190,12 @@ test("MENU mentions the region feature and stays short", () => {
   assert.match(bot.SMS_MENU, /HAQ <shehar> = apne ilaqe ki schemes/);
   assert.ok(bot.SMS_MENU.length <= 420);
 });
+
+test("SMS: BISP reply event is answered (no crash in guided event branch)", async () => {
+  const ag = await import("../src/agent.js");
+  const u = db.createUser("sms");
+  db.setPhone(u.id, "+923001112299");
+  const out = await ag.handleEvent(u.id, "BISP replied to action #1. Official 8171 reply text: \"\"\"test\"\"\"", "sms");
+  assert.ok(Array.isArray(out));
+  assert.equal(db.getUser(u.id).profile._stage, "awaiting_reminder");
+});
