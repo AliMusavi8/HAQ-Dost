@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haq Dost (حق دوست): one SMS, the right office, the right papers</title>
+<meta name="description" content="Haq Dost is a free SMS service that tells low-income Pakistani families which government scheme applies, which office to visit and which papers to carry. Works on any phone, no app, no internet.">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e4f'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23f4f1ea' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><span class="brand-en">Haq Dost</span> <span class="brand-ur" lang="ur" dir="rtl">حق دوست</span></a>
+    <button type="button" class="lang-btn" id="lang-toggle" data-i18n="lang_btn">Roman Urdu</button>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap">
+      <ul>
+        <li><a href="#problem" data-i18n="nav_problem">Problem</a></li>
+        <li><a href="#how" data-i18n="nav_how">How it works</a></li>
+        <li><a href="#near" data-i18n="nav_near">Schemes near you</a></li>
+        <li><a href="#simulator" data-i18n="nav_sim">Simulator</a></li>
+        <li><a href="#trust" data-i18n="nav_trust">Trust and approvals</a></li>
+        <li><a href="#visit" data-i18n="nav_visit">Office visits</a></li>
+        <li><a href="#architecture" data-i18n="nav_arch">Architecture</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Haq Dost <span class="urdu-title" lang="ur" dir="rtl">— حق دوست</span></h1>
+      <p class="tagline" data-i18n="hero_tagline">One SMS. The right office. The right papers.</p>
+      <p class="hero-lede" data-i18n="hero_lede">A free SMS service for low-income families in Pakistan. It works on any phone, with no app and no internet.</p>
+
+      <div class="cta-card">
+        <p class="cta-eyebrow" data-i18n="cta_eyebrow">Any phone. No internet. No app.</p>
+        <p class="cta-line">
+          <span data-i18n="cta_text">Text</span>
+          <span class="cta-cmd">HAQ &lt;<span data-i18n="cta_city">your city</span>&gt;</span>
+          <span data-i18n="cta_to">to</span>
+          <strong class="cta-num" data-haq-number>03XX-XXXXXXX</strong>
+        </p>
+        <p class="cta-sms"><a class="text-link" data-haq-sms href="#simulator" data-i18n="cta_sms_link">Text it from your phone</a></p>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#simulator" data-i18n="cta_sim">Try the simulator</a>
+        <a class="btn btn-ghost" href="#near" data-i18n="cta_near">Schemes near you</a>
+        <a class="btn btn-ghost" href="#" hidden data-live-link data-i18n="cta_live">Open the live app</a>
+      </div>
+      <p class="hero-note" data-i18n="hero_note">Haq Dost never asks for money or a PIN.</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 240 360" class="phone-art" focusable="false">
+        <rect x="8" y="8" width="224" height="344" rx="30" fill="#084f38"/>
+        <rect x="20" y="30" width="200" height="300" rx="14" fill="#f4f1ea"/>
+        <rect x="20" y="30" width="200" height="40" rx="14" fill="#0b6e4f"/>
+        <rect x="20" y="52" width="200" height="18" fill="#0b6e4f"/>
+        <rect x="34" y="42" width="60" height="8" rx="4" fill="#f4f1ea" opacity=".8"/>
+        <rect x="34" y="88" width="132" height="34" rx="12" fill="#ffffff"/>
+        <rect x="46" y="98" width="100" height="6" rx="3" fill="#a15c00"/>
+        <rect x="46" y="110" width="76" height="6" rx="3" fill="#c9c2b3"/>
+        <rect x="74" y="140" width="132" height="58" rx="12" fill="#d7ebe2"/>
+        <rect x="86" y="152" width="108" height="6" rx="3" fill="#0b6e4f"/>
+        <rect x="86" y="164" width="92" height="6" rx="3" fill="#0b6e4f" opacity=".6"/>
+        <rect x="86" y="176" width="70" height="6" rx="3" fill="#0b6e4f" opacity=".6"/>
+        <rect x="34" y="216" width="132" height="34" rx="12" fill="#ffffff"/>
+        <rect x="46" y="226" width="96" height="6" rx="3" fill="#a15c00"/>
+        <rect x="46" y="238" width="60" height="6" rx="3" fill="#c9c2b3"/>
+        <circle cx="120" cy="300" r="10" fill="none" stroke="#0b6e4f" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="band">
+  <div class="wrap">
+    <h2 data-i18n="problem_title">Why families get stuck</h2>
+    <p class="lede" data-i18n="problem_lede">Support exists. Finding the right piece of it is the hard part.</p>
+    <div class="grid grid-4">
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><path d="M12 17.5h.01"/></svg>
+        <h3 data-i18n="p1_title">Which scheme?</h3>
+        <p data-i18n="p1_text">Six programmes, each with its own office and rules. Nothing tells a family which one applies to them.</p>
+      </article>
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>
+        <h3 data-i18n="p2_title">Which office?</h3>
+        <p data-i18n="p2_text">A Tehsil desk, a helpline, a web portal. Many trips end at the wrong counter.</p>
+      </article>
+      <article class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        <h3 data-i18n="p3_title">Which papers?</h3>
+        <p data-i18n="p3_text">A missing CNIC, B-Form or bill means another lost day and another fare paid.</p>
+      </article>
+      <article class="card card-warn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/></svg>
+        <h3 data-i18n="p4_title">Who can you trust?</h3>
+        <p data-i18n="p4_text">Fake "agents" ask for Rs 2,000 to register you. Official registration is free.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section">
+  <div class="wrap">
+    <h2 data-i18n="how_title">How it works</h2>
+    <p class="lede" data-i18n="how_lede">Four texts. No app, no internet, no login.</p>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-body">
+          <h3><span class="step-num" aria-hidden="true">1</span> <span data-i18n="s1_title">Ask for your province</span></h3>
+          <p data-i18n="s1_text">Text HAQ and your city. You get the schemes for your province.</p>
+        </div>
+        <div class="sms-pair" aria-label="Example texts">
+          <p class="bubble bubble-user"><span class="who" data-i18n="sms_you">You</span>HAQ Lahore</p>
+          <p class="bubble bubble-bot"><span class="who" data-i18n="sms_bot">Haq Dost</span>Lahore (Punjab) ke liye sarkari schemes:<br>1 BISP SURVEY - pehla qadam<br>2 KAFAALAT - ...</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-body">
+          <h3><span class="step-num" aria-hidden="true">2</span> <span data-i18n="s2_title">Get the papers and the office</span></h3>
+          <p data-i18n="s2_text">Reply with a number. You get the documents to carry and where to go.</p>
+        </div>
+        <div class="sms-pair" aria-label="Example texts">
+          <p class="bubble bubble-user"><span class="who" data-i18n="sms_you">You</span>2</p>
+          <p class="bubble bubble-bot"><span class="who" data-i18n="sms_bot">Haq Dost</span>Benazir Kafaalat (har teen mahine naqad imdad)<br>Kaghzaat: Ghar ki khatoon (darkhwast guzar) ka apna CNIC<br>Tareeqa: ...</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-body">
+          <h3><span class="step-num" aria-hidden="true">3</span> <span data-i18n="s3_title">Run a short check</span></h3>
+          <p data-i18n="s3_text">Text CHECK. A few questions, one at a time, with numbered answers. It says which schemes are worth checking.</p>
+        </div>
+        <div class="sms-pair" aria-label="Example texts">
+          <p class="bubble bubble-user"><span class="who" data-i18n="sms_you">You</span>CHECK</p>
+          <p class="bubble bubble-bot"><span class="who" data-i18n="sms_bot">Haq Dost</span>Aap kis soobay (province) mein rehte hain?<br>1) ...<br>(number bhejein)</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-body">
+          <h3><span class="step-num" aria-hidden="true">4</span> <span data-i18n="s4_title">Approve before anything is sent</span></h3>
+          <p data-i18n="s4_text">To get the real BISP status, the agent asks first. Your CNIC goes to the official 8171 service only after you reply HAAN.</p>
+        </div>
+        <div class="sms-pair" aria-label="Example texts">
+          <p class="bubble bubble-bot"><span class="who" data-i18n="sms_bot">Haq Dost</span>Ijazat chahiye: CNIC 8171 par bhejna.<br>Bhejne ke liye HAAN, rokne ke liye NAHI likhein.</p>
+          <p class="bubble bubble-user"><span class="who" data-i18n="sms_you">You</span>HAAN</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- SCHEMES NEAR YOU -->
+<section id="near" class="band">
+  <div class="wrap">
+    <h2 data-i18n="near_title">Schemes near you</h2>
+    <p class="lede" data-i18n="near_lede">Type your city or province. We show the schemes that run there.</p>
+
+    <form class="near-form" id="near-form" role="search" autocomplete="off">
+      <label for="place-input" class="field-label" data-i18n="near_label">City or province</label>
+      <div class="field-row">
+        <input id="place-input" name="place" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+               placeholder="e.g. Multan, Karachi, Quetta" data-i18n-placeholder="near_placeholder" aria-describedby="near-hint">
+        <button type="submit" class="btn btn-primary" data-i18n="near_go">Show schemes</button>
+      </div>
+      <p class="hint" id="near-hint" data-i18n="near_hint">Works with Roman Urdu, English or Urdu spelling.</p>
+    </form>
+
+    <div class="segmented-row">
+      <span class="segmented-label" id="content-lang-label" data-i18n="near_content_lang">Card language</span>
+      <div class="segmented" role="group" aria-labelledby="content-lang-label">
+        <button type="button" class="seg-btn" data-content-lang="ur" aria-pressed="true" data-i18n="near_lang_ur">Roman Urdu</button>
+        <button type="button" class="seg-btn" data-content-lang="en" aria-pressed="false" data-i18n="near_lang_en">English</button>
+      </div>
+    </div>
+
+    <div id="near-results" class="near-results" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section id="simulator" class="section">
+  <div class="wrap sim-grid">
+    <div>
+      <h2 data-i18n="sim_title">Interactive SMS simulator</h2>
+      <p class="lede" data-i18n="sim_lede">Try it here. Type HAQ Lahore, a number from 1 to 6, MENU or STOP.</p>
+      <p class="sim-banner" role="note"><strong data-i18n="sim_banner">Simulator. Runs in your browser. No SMS is sent.</strong></p>
+      <p class="hint" data-i18n="sim_note">The real service asks a few questions for CHECK. That runs on the live app, not on this page.</p>
+      <noscript><p class="warn">Please turn on JavaScript to use the simulator.</p></noscript>
+      <p class="hint" id="sim-status" role="status"></p>
+    </div>
+
+    <div class="phone" aria-labelledby="phone-title">
+      <div class="phone-top">
+        <span id="phone-title" class="phone-title" data-i18n="sim_phone_title">Haq Dost (SMS)</span>
+      </div>
+      <div class="phone-log" id="sim-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation"></div>
+      <div class="chips" role="group" aria-label="Quick messages">
+        <button type="button" class="chip" data-send="HAQ Lahore">HAQ Lahore</button>
+        <button type="button" class="chip" data-send="2">2</button>
+        <button type="button" class="chip" data-send="CHECK">CHECK</button>
+        <button type="button" class="chip" data-send="MENU">MENU</button>
+        <button type="button" class="chip" data-send="STOP">STOP</button>
+      </div>
+      <form class="phone-input" id="sim-form" autocomplete="off">
+        <label for="sim-input" class="visually-hidden" data-i18n="sim_input_label">Type a message</label>
+        <input id="sim-input" type="text" maxlength="500" spellcheck="false" placeholder="HAQ Lahore" data-i18n-placeholder="sim_placeholder">
+        <button type="submit" class="btn btn-primary btn-small" data-i18n="sim_send">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust" class="band">
+  <div class="wrap">
+    <h2 data-i18n="trust_title">The agent acts. A human approves what matters.</h2>
+    <p class="lede" data-i18n="trust_lede">Each step is either safe to do alone or waits for a yes from a person.</p>
+    <div class="table-wrap">
+      <table class="autonomy">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="trust_col1">Agent does on its own</th>
+            <th scope="col" data-i18n="trust_col2">Needs a human YES</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="t_r1_a">Asks one question at a time and saves the answers</td>
+            <td data-i18n="t_r1_b">Send the CNIC to 8171 (personal data to a third party)</td>
+          </tr>
+          <tr>
+            <td data-i18n="t_r2_a">Runs the screening and builds the document checklist</td>
+            <td data-i18n="t_r2_b">Send the checklist SMS to the family</td>
+          </tr>
+          <tr>
+            <td data-i18n="t_r3_a">Schedules reminders to the family's own phone</td>
+            <td data-i18n="t_r3_b">A coordinator closes every hand-off to a volunteer</td>
+          </tr>
+          <tr>
+            <td data-i18n="t_r4_a">Hands fraud, emergencies or confusion to a volunteer</td>
+            <td data-i18n="t_r4_b">Only the family's own HAAN or button, or a coordinator, can approve. The model cannot approve its own actions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub" data-i18n="privacy_title">Privacy</h3>
+    <ul class="checks">
+      <li data-i18n="priv_1">CNIC, phone number and profile are encrypted at rest (AES-256-GCM).</li>
+      <li data-i18n="priv_2">The CNIC is masked wherever it is shown or logged.</li>
+      <li data-i18n="priv_3">No accounts, no passwords. Sessions use an HttpOnly cookie.</li>
+      <li data-i18n="priv_4">Send STOP and all of your data is deleted in one text.</li>
+      <li data-i18n="priv_5">Inactive data is purged after 30 days.</li>
+      <li data-i18n="priv_6">The app never states cash amounts and never asks for money or a PIN.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OFFICE VISITS -->
+<section id="visit" class="section">
+  <div class="wrap">
+    <h2 data-i18n="visit_title">What still needs an office visit</h2>
+    <p class="lede" data-i18n="visit_lede">Some steps need a person and a fingerprint. Haq Dost cannot do these by SMS, and it says so.</p>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3 data-i18n="v1_title">NADRA CNIC and B-Form biometrics</h3>
+        <p data-i18n="v1_text">Fingerprints and a photo are taken at a NADRA centre. A new CNIC or B-Form for a child cannot be done by text.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="v2_title">BISP NSER survey registration</h3>
+        <p data-i18n="v2_text">Registration is done in person at the BISP Tehsil office or registration desk. It is free.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="v3_title">Cash collection with a fingerprint</h3>
+        <p data-i18n="v3_text">Where a payment is collected, the recipient is verified by fingerprint at the payment point.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="v4_title">Nashonuma health visits</h3>
+        <p data-i18n="v4_text">Pregnancy and child-nutrition visits happen at a government health facility, on the schedule the centre gives.</p>
+      </article>
+    </div>
+    <p class="closing" data-i18n="visit_close">Haq Dost makes sure that one trip is the right trip.</p>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="band">
+  <div class="wrap">
+    <h2 data-i18n="arch_title">How it is built</h2>
+    <p class="lede" data-i18n="arch_lede">A basic phone talks to a gateway phone. The gateway is an ordinary Android phone with a SIM.</p>
+
+    <div class="flow">
+      <div class="node">
+        <strong data-i18n="n_family">Family phone</strong>
+        <span class="node-sub" data-i18n="n_family_sub">Any phone. SMS only.</span>
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="node">
+        <strong data-i18n="n_gateway">Gateway phone</strong>
+        <span class="node-sub" data-i18n="n_gateway_sub">Android + SIM running SMS Gateway for Android</span>
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="node node-main">
+        <strong data-i18n="n_server">Haq Dost server</strong>
+        <ul class="node-list">
+          <li data-i18n="n_rules">Rules engine: decides eligibility</li>
+          <li data-i18n="n_queue">Approval queue: waits for a human YES</li>
+          <li data-i18n="n_db">Encrypted database (AES-256-GCM)</li>
+        </ul>
+      </div>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="flow-col">
+        <div class="node">
+          <strong data-i18n="n_8171">BISP 8171</strong>
+          <span class="node-sub" data-i18n="n_8171_sub">Official status check, only after approval</span>
+        </div>
+        <div class="node">
+          <strong data-i18n="n_reminders">Reminders</strong>
+          <span class="node-sub" data-i18n="n_reminders_sub">Visit reminders by SMS</span>
+        </div>
+      </div>
+    </div>
+    <div class="flow-coord">
+      <span class="coord-link" aria-hidden="true"></span>
+      <div class="node node-coord">
+        <strong data-i18n="n_coord">Coordinator dashboard</strong>
+        <span class="node-sub" data-i18n="n_coord_sub">Volunteers see the queue and close hand-offs</span>
+      </div>
+    </div>
+    <p class="hint" data-i18n="arch_caption">Every step is logged. Replies from 8171 come back by webhook and are explained in plain words.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="foot-brand"><span>Haq Dost</span> <span lang="ur" dir="rtl">حق دوست</span></p>
+      <p data-i18n="foot_event">Softcom '27 Hackathon · ACM GIKI</p>
+      <p data-i18n="foot_inspired">Inspired by mRelief (YC W16), which does this for US food benefits by SMS.</p>
+      <p class="foot-disclaimer" data-i18n="foot_disclaimer">An independent hackathon project. It is not BISP, NADRA or any government service, and it uses no government logos.</p>
+      <p class="hint" data-i18n="foot_last">Scheme list last reviewed {date}.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="https://github.com/AliMusavi8/HAQ-Dost" rel="noopener" data-i18n="foot_github">GitHub</a></li>
+      <li hidden data-live-link><a href="#" rel="noopener" data-i18n="foot_live">Live app</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

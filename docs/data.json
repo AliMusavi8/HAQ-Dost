@@ -1,0 +1,516 @@
+{
+  "lastReviewed": "2026-12-05",
+  "lastReviewedLabel": "5 Dec 2026",
+  "provinces": {
+    "punjab": "Punjab",
+    "sindh": "Sindh",
+    "kp": "KP",
+    "balochistan": "Balochistan",
+    "islamabad": "Islamabad",
+    "ajk": "AJK",
+    "gb": "GB"
+  },
+  "places": {
+    "punjab": [
+      "punjab",
+      "panjab",
+      "پنجاب",
+      "lahore",
+      "لاہور",
+      "rawalpindi",
+      "pindi",
+      "راولپنڈی",
+      "پنڈی",
+      "faisalabad",
+      "فیصل آباد",
+      "multan",
+      "ملتان",
+      "gujranwala",
+      "گوجرانوالہ",
+      "sialkot",
+      "سیالکوٹ",
+      "bahawalpur",
+      "بہاولپور",
+      "sargodha",
+      "سرگودھا",
+      "sahiwal",
+      "ساہیوال",
+      "dg khan",
+      "d.g. khan",
+      "dera ghazi khan",
+      "ڈیرہ غازی خان",
+      "rahim yar khan",
+      "رحیم یار خان",
+      "sheikhupura",
+      "شیخوپورہ",
+      "jhang",
+      "جھنگ",
+      "okara",
+      "اوکاڑہ",
+      "kasur",
+      "قصور",
+      "gujrat",
+      "گجرات",
+      "mianwali",
+      "attock",
+      "khanewal"
+    ],
+    "sindh": [
+      "sindh",
+      "sind",
+      "سندھ",
+      "karachi",
+      "کراچی",
+      "hyderabad",
+      "حیدرآباد",
+      "sukkur",
+      "سکھر",
+      "larkana",
+      "لاڑکانہ",
+      "nawabshah",
+      "nawab shah",
+      "نواب شاہ",
+      "mirpurkhas",
+      "mirpur khas",
+      "میرپور خاص",
+      "thatta",
+      "ٹھٹہ",
+      "badin",
+      "بدین",
+      "thar",
+      "tharparkar",
+      "تھر",
+      "dadu",
+      "jacobabad",
+      "khairpur",
+      "shikarpur"
+    ],
+    "kp": [
+      "kp",
+      "kpk",
+      "khyber pakhtunkhwa",
+      "khyber pakhtun khwa",
+      "khyber",
+      "pakhtunkhwa",
+      "خیبر پختونخوا",
+      "peshawar",
+      "پشاور",
+      "mardan",
+      "مردان",
+      "swat",
+      "سوات",
+      "nowshera",
+      "نوشہرہ",
+      "abbottabad",
+      "ایبٹ آباد",
+      "kohat",
+      "کوہاٹ",
+      "bannu",
+      "بنوں",
+      "dera ismail khan",
+      "ڈیرہ اسماعیل خان",
+      "d.i. khan",
+      "di khan",
+      "charsadda",
+      "چارسدہ",
+      "swabi",
+      "صوابی",
+      "mansehra",
+      "منسہرہ"
+    ],
+    "balochistan": [
+      "balochistan",
+      "baluchistan",
+      "بلوچستان",
+      "quetta",
+      "کوئٹہ",
+      "gwadar",
+      "گوادر",
+      "turbat",
+      "تربت",
+      "khuzdar",
+      "خضدار",
+      "sibi",
+      "سبی",
+      "zhob",
+      "ژوب",
+      "chaman",
+      "چمن"
+    ],
+    "islamabad": [
+      "islamabad",
+      "اسلام آباد",
+      "ict"
+    ],
+    "ajk": [
+      "ajk",
+      "azad kashmir",
+      "azad jammu kashmir",
+      "آزاد کشمیر",
+      "muzaffarabad",
+      "مظفرآباد",
+      "mirpur",
+      "میرپور",
+      "kotli",
+      "کوٹلی",
+      "rawalakot",
+      "راولاکوٹ"
+    ],
+    "gb": [
+      "gb",
+      "gilgit",
+      "گلگت",
+      "gilgit baltistan",
+      "gilgit-baltistan",
+      "گلگت بلتستان",
+      "baltistan",
+      "skardu",
+      "اسکردو",
+      "hunza",
+      "ہنزہ"
+    ]
+  },
+  "regions": {
+    "punjab": [
+      "nser",
+      "kafaalat",
+      "taleemi",
+      "nashonuma",
+      "sehat",
+      "bus"
+    ],
+    "sindh": [
+      "nser",
+      "kafaalat",
+      "taleemi",
+      "nashonuma",
+      "bus"
+    ],
+    "kp": [
+      "nser",
+      "kafaalat",
+      "taleemi",
+      "nashonuma",
+      "sehat",
+      "bus"
+    ],
+    "balochistan": [
+      "nser",
+      "kafaalat",
+      "taleemi",
+      "nashonuma",
+      "bus"
+    ],
+    "islamabad": [
+      "nser",
+      "kafaalat",
+      "taleemi",
+      "nashonuma",
+      "sehat",
+      "bus"
+    ],
+    "ajk": [
+      "nser",
+      "kafaalat",
+      "taleemi",
+      "nashonuma",
+      "sehat",
+      "bus"
+    ],
+    "gb": [
+      "nser",
+      "kafaalat",
+      "taleemi",
+      "nashonuma",
+      "sehat",
+      "bus"
+    ]
+  },
+  "schemes": [
+    {
+      "id": "nser",
+      "name_en": "BISP household survey (NSER) registration / update",
+      "name_ur": "BISP survey (NSER) mein registration",
+      "what_en": "The national socio-economic registry. Almost every BISP programme decides eligibility from this survey, so it is the first door.",
+      "what_ur": "Taqreeban har BISP programme isi survey se faisla karta hai ke aap mustahiq hain ya nahi. Yeh pehla darwaza hai.",
+      "documents": [
+        {
+          "key": "cnic_adults",
+          "en": "CNIC of every adult in the household",
+          "ur": "Ghar ke har baalig fard ka CNIC"
+        },
+        {
+          "key": "bform",
+          "en": "B-Form (NADRA child registration) for each child",
+          "ur": "Har bachay ka B-Form (NADRA)"
+        },
+        {
+          "key": "bill",
+          "en": "Recent electricity/gas bill, if available",
+          "ur": "Bijli/gas ka haaliya bill (agar ho)"
+        }
+      ],
+      "how_en": "Visit your nearest BISP Tehsil office or registration desk. Registration is free.",
+      "how_ur": "Apne qareebi BISP Tehsil daftar ya registration desk par jayein. Registration bilkul muft hai.",
+      "official": {
+        "channel": "office",
+        "label": "BISP Tehsil office / 8171 web portal",
+        "url": "https://8171.bisp.gov.pk"
+      }
+    },
+    {
+      "id": "kafaalat",
+      "name_en": "Benazir Kafaalat (quarterly cash support)",
+      "name_ur": "Benazir Kafaalat (har teen mahine naqad imdad)",
+      "what_en": "Quarterly cash for the woman of a low-income household, decided by the household's NSER poverty score (PMT).",
+      "what_ur": "Kam aamdani wale ghar ki khatoon ko har teen mahine naqad raqam. Faisla NSER survey ke score (PMT) se hota hai.",
+      "documents": [
+        {
+          "key": "cnic_woman",
+          "en": "The woman applicant's own valid CNIC",
+          "ur": "Ghar ki khatoon (darkhwast guzar) ka apna CNIC"
+        }
+      ],
+      "how_en": "Send the woman's 13-digit CNIC number by SMS to 8171 (free), or check on the 8171 web portal.",
+      "how_ur": "Khatoon ka 13 hindson wala CNIC number SMS karke 8171 par bhejein (muft), ya 8171 web portal par check karein.",
+      "official": {
+        "channel": "sms",
+        "label": "SMS CNIC to 8171",
+        "shortcode": "8171",
+        "url": "https://8171.bisp.gov.pk"
+      }
+    },
+    {
+      "id": "taleemi",
+      "name_en": "Benazir Taleemi Wazaif (school stipend)",
+      "name_ur": "Benazir Taleemi Wazaif (school wazifa)",
+      "what_en": "Quarterly stipend for school-going children (about 4–22 years) of Kafaalat families. Reported to need regular attendance (about 70%).",
+      "what_ur": "Kafaalat wale gharon ke school jane wale bachon (taqreeban 4 se 22 saal) ke liye har teen mahine wazifa. Hazri (taqreeban 70%) zaroori batayi jati hai.",
+      "documents": [
+        {
+          "key": "cnic_woman",
+          "en": "The woman applicant's own valid CNIC",
+          "ur": "Ghar ki khatoon (darkhwast guzar) ka apna CNIC"
+        },
+        {
+          "key": "bform",
+          "en": "B-Form (NADRA child registration) for each child",
+          "ur": "Har bachay ka B-Form (NADRA)"
+        },
+        {
+          "key": "school_proof",
+          "en": "School admission/enrolment proof",
+          "ur": "School dakhla ka saboot"
+        }
+      ],
+      "how_en": "Get the child admitted to school, then enrol at the BISP Taleemi Wazaif desk / Tehsil office with the documents.",
+      "how_ur": "Bachay ko school mein dakhil karwayein, phir in kaghzaat ke sath BISP Taleemi Wazaif desk / Tehsil daftar par enrol karwayein.",
+      "official": {
+        "channel": "office",
+        "label": "BISP Tehsil office",
+        "url": "https://8171.bisp.gov.pk"
+      }
+    },
+    {
+      "id": "nashonuma",
+      "name_en": "Benazir Nashonuma (mother & child nutrition)",
+      "name_ur": "Benazir Nashonuma (maa aur bachay ki ghiza)",
+      "what_en": "Support for pregnant/breastfeeding women and children under 2 in Kafaalat families, linked to health-facility visits and nutrition sachets.",
+      "what_ur": "Kafaalat gharon ki hamla/doodh pilane wali khawateen aur 2 saal se chhote bachon ke liye imdad, sehat markaz ke visits se mashroot.",
+      "documents": [
+        {
+          "key": "cnic_woman",
+          "en": "The woman applicant's own valid CNIC",
+          "ur": "Ghar ki khatoon (darkhwast guzar) ka apna CNIC"
+        },
+        {
+          "key": "bform",
+          "en": "B-Form (NADRA child registration) for each child",
+          "ur": "Har bachay ka B-Form (NADRA)"
+        },
+        {
+          "key": "health_card",
+          "en": "Pregnancy/health card from the facility",
+          "ur": "Hospital ka hamal/sehat card"
+        }
+      ],
+      "how_en": "Visit the Nashonuma facilitation centre at a government health facility.",
+      "how_ur": "Kisi sarkari hospital/sehat markaz mein Nashonuma facilitation centre par jayein.",
+      "official": {
+        "channel": "office",
+        "label": "Nashonuma centre at a govt health facility",
+        "url": "https://8171.bisp.gov.pk"
+      }
+    },
+    {
+      "id": "sehat",
+      "name_en": "Sehat Card (free hospital treatment)",
+      "name_ur": "Sehat Card (muft hospital ilaj)",
+      "what_en": "Government health insurance for hospital treatment. Coverage is decided by province and by the permanent address on the CNIC, and it has changed recently.",
+      "what_ur": "Hospital ilaj ke liye sarkari sehat insurance. Yeh soobay aur CNIC par likhe mustaqil pate se tay hota hai, aur haal hi mein badla hai.",
+      "documents": [
+        {
+          "key": "cnic_adults",
+          "en": "CNIC of every adult in the household",
+          "ur": "Ghar ke har baalig fard ka CNIC"
+        },
+        {
+          "key": "bform",
+          "en": "B-Form (NADRA child registration) for each child",
+          "ur": "Har bachay ka B-Form (NADRA)"
+        }
+      ],
+      "how_en": "Check with your province's health card programme before going to hospital.",
+      "how_ur": "Hospital jane se pehle apne soobay ke Sehat Card programme se tasdeeq karein.",
+      "official": {
+        "channel": "helpline",
+        "label": "Provincial Sehat Card programme"
+      }
+    },
+    {
+      "id": "bus",
+      "name_en": "Benazir Undergraduate Scholarship (HEC)",
+      "name_ur": "Benazir Undergraduate Scholarship (HEC)",
+      "what_en": "Tuition plus a monthly stipend for need-based undergraduates at public-sector universities. Official PASS listing: family income up to Rs 45,000/month.",
+      "what_ur": "Sarkari universities ke mustahiq undergraduate talba ke liye fees aur mahana wazifa. Sarkari (PASS) listing: ghar ki aamdani Rs 45,000 mahana tak.",
+      "documents": [
+        {
+          "key": "student_id",
+          "en": "Student's CNIC/B-Form",
+          "ur": "Talib-e-ilm ka CNIC/B-Form"
+        },
+        {
+          "key": "cnic_adults",
+          "en": "CNIC of every adult in the household",
+          "ur": "Ghar ke har baalig fard ka CNIC"
+        },
+        {
+          "key": "income_proof",
+          "en": "Income proof (salary slip / income certificate)",
+          "ur": "Aamdani ka saboot (salary slip / income certificate)"
+        },
+        {
+          "key": "admission_letter",
+          "en": "University admission letter",
+          "ur": "University ka admission letter"
+        }
+      ],
+      "how_en": "Apply through HEC's scholarship portal when the cycle opens; your university's financial-aid office announces it.",
+      "how_ur": "Jab HEC portal khule to apply karein; university ka financial-aid office iska elaan karta hai.",
+      "official": {
+        "channel": "portal",
+        "label": "HEC scholarship portal / university financial-aid office",
+        "url": "https://www.pass.gov.pk"
+      }
+    }
+  ],
+  "sms": {
+    "menu": [
+      "Haq Dost (muft sarkari imdad rehnuma). Jawab mein likhein:",
+      "CHECK = apne ghar ki jaanch",
+      "HAQ <shehar> = apne ilaqe ki schemes",
+      "1 BISP SURVEY",
+      "2 KAFAALAT",
+      "3 TALEEMI WAZAIF",
+      "4 NASHONUMA",
+      "5 SEHAT CARD",
+      "6 SCHOLARSHIP",
+      "VOLUNTEER = insaan se madad",
+      "STOP = data mitayein"
+    ],
+    "regionLines": {
+      "nser": {
+        "name": "BISP SURVEY",
+        "desc": "pehla qadam"
+      },
+      "kafaalat": {
+        "name": "KAFAALAT",
+        "desc": "kam aamdani wali khawateen ko naqad imdad"
+      },
+      "taleemi": {
+        "name": "TALEEMI WAZAIF",
+        "desc": "school jane wale bachon ka wazifa"
+      },
+      "nashonuma": {
+        "name": "NASHONUMA",
+        "desc": "hamla aur 2 saal se chhote bachon ki ghiza"
+      },
+      "sehat": {
+        "name": "SEHAT CARD",
+        "desc": "muft hospital ilaj"
+      },
+      "bus": {
+        "name": "SCHOLARSHIP",
+        "desc": "sarkari university ke talib-e-ilm"
+      }
+    },
+    "topics": [
+      {
+        "id": "nser",
+        "num": "1",
+        "pattern": "^(bisp\\s*)?survey$|^nser$|^registration$"
+      },
+      {
+        "id": "kafaalat",
+        "num": "2",
+        "pattern": "kafa+lat|^bisp$"
+      },
+      {
+        "id": "taleemi",
+        "num": "3",
+        "pattern": "taleem|wazaif|wazifa"
+      },
+      {
+        "id": "nashonuma",
+        "num": "4",
+        "pattern": "nasho\\s*numa|nashonuma"
+      },
+      {
+        "id": "sehat",
+        "num": "5",
+        "pattern": "sehat|health\\s*card"
+      },
+      {
+        "id": "bus",
+        "num": "6",
+        "pattern": "scholarship|university"
+      }
+    ],
+    "patterns": {
+      "haq": {
+        "source": "^haq(\\s*dost)?\\b[\\s:,-]*",
+        "flags": "i"
+      },
+      "stop": {
+        "source": "^(stop|delete|mita ?dein|band)$",
+        "flags": "i"
+      },
+      "handoff": {
+        "source": "volunteer|insaan|insan|emergency|fraud|paise mang",
+        "flags": "i"
+      },
+      "menu": {
+        "source": "^(salam|assalam.*|hi|hello|menu|help|madad|info|0)$",
+        "flags": "i"
+      },
+      "check": {
+        "source": "^(check|jaanch|start|shuru)$",
+        "flags": "i"
+      }
+    },
+    "regionHeader": "ke liye sarkari schemes:",
+    "regionFooter": "Tafseel ke liye number bhejein. Apni jaanch: CHECK. Fehrist",
+    "sehatPunjabNote": " (pehle confirm karein)",
+    "detailsFooter": "Apni jaanch ke liye CHECK likhein. BISP kabhi paise nahi mangta.",
+    "stopReply": "Aap ka sara data mita diya gaya. Dobara shuru karne ke liye HAQ likhein.",
+    "handoffReply": "Aap ka case insani volunteer ko de diya gaya. BISP kabhi paise ya PIN nahi mangta. Emergency mein 1122."
+  },
+  "simNotes": {
+    "checkLive": "Poori jaanch live Haq Dost service par chalti hai. Yeh simulator sirf menu, schemes aur documents dikhata hai.",
+    "checkNoLive": "Poori jaanch live Haq Dost service par chalti hai. Live app ka link jald shamil hoga."
+  },
+  "safety": {
+    "en": "Remember: BISP never asks for money. Official SMS only comes from 8171. Never give money or a PIN to an 'agent'.",
+    "ur": "Yaad rakhein: BISP kabhi paise nahi mangta. Sarkari SMS sirf 8171 se aata hai. Kisi agent ko paise ya PIN na dein."
+  }
+}

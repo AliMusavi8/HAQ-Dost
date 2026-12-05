@@ -7,6 +7,7 @@ import fs from "node:fs";
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "hd-test-"));
 process.env.HAQ_SECRET = "test-secret";
 process.env.HAQ_LLM = "off";
+process.env.SMS_MODE = "mock"; // never send real SMS from tests, whatever .env says
 
 const { screen, nextQuestions, coerceField, buildChecklist } = await import("../src/schemes.js");
 const { encrypt, decrypt, normalizeCnic, maskCnic, normalizePhone } = await import("../src/crypto.js");
